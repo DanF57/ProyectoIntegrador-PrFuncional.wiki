@@ -1,5 +1,5 @@
 |Nombre Columna| Index      | budget| genres | homepage | id | keywords | original_language | original_title | overview | popularity | production_companies| production_countries | release_date |  revenue | runtime | spoken_languages | status | tagline | title | vote_average | vote_count| cast| crew| director|
 | -----------| ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |----------- | ----------- |----------- | ----------- |----------- |----------- |----------- |----------- |----------- |----------- |----------- |----------- |----------- |----------- | ----------- | ----------- | 
-| Tipo | Entero(Int)| Title       |
+| Tipo | Numérico | Numérico | Text | Text | Numérico | Text | Text | Text | Text | Numérico | Text | Text | Numérico | Numérico | Numérico | Text |Text |Text |Text | Numérico | Numérico | Text | Text |
 |Propósito | Text        |
 | Observaciones| Text        |
