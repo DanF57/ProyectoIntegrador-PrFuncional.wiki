@@ -110,3 +110,48 @@ val movieData = data
         case valueOfRT => valueOfRT.toInt
       }))
 ```
+## Limpieza tabla production_countries
+Esta función se utiliza para procesar y limpiar datos de una columna "production_countries" en un dataframe de películas. La función realiza lo siguiente:
+
+* Aplica el método flatMap para convertir los datos en una sola lista, en lugar de una lista de listas.
+* Utiliza map para parsear cada elemento de la lista en un objeto JSON con la ayuda de la librería Play JSON.
+* Vuelve a aplicar flatMap para convertir cada objeto JSON en una lista de tuplas, donde la primera parte es el código ISO "iso_3166_1" y la segunda parte es el nombre del país "name".
+* Utiliza distinct para eliminar duplicados de la lista.
+<p>Finalmente, se ordena la lista de tuplas por el nombre del país con sortBy.
+La salida de esta función es una lista de tuplas con códigos ISO y nombres de países únicos y ordenados alfabéticamente.
+
+```scala
+val countriesData = data
+    .flatMap(row => row.get("production_countries"))
+    .map(Json.parse)
+    .flatMap(x => x.as[List[JsValue]])
+    .map(x => (x("iso_3166_1").as[String], x("name").as[String]))
+    .distinct
+    .sortBy(_._2)
+```
+## Limpieza tabla production_companies
+Este código está extrayendo información de una lista de objetos JSON (data), tomando el valor "production_companies" de cada objeto, convirtiéndolo en un objeto JsValue, y a continuación, extrayendo los valores "name" y "id" de cada elemento en la lista. Estos valores se utilizan para crear una tupla con el nombre de la compañía y su ID. Finalmente, se eliminan duplicados y se convierten a un conjunto (Set). La limpieza de datos incluye la conversión de la lista a un conjunto para eliminar duplicados y la eliminación de valores vacíos o nulos.
+```scala
+val companiesData = data
+    .flatMap(row => row.get("production_companies"))
+    .map(Json.parse)
+    .flatMap(x => x.as[List[JsValue]])
+    .map(x => (x("name").as[String], x("id").as[Int]))
+    .toSet(Analizar y comentar la funcion del codigo incluido la limpieza de datos)
+```
+## Limpieza tabla spoken_lenguaje
+Este código se utiliza para procesar y limpiar los datos de los idiomas hablados en películas.
+
+* Se utiliza el método flatMap en el data para extraer la información de los idiomas hablados en las películas.
+* Luego se parsean los datos extraídos con el método Json.parse y se convierten a una lista de objetos JsValue con el método as[List[JsValue]].
+* A continuación, se extraen los valores para el código ISO 639-1 y el nombre del idioma utilizando el método map.
+* Finalmente, se utiliza el método toSet para eliminar duplicados y convertir los datos en un conjunto.
+
+```scala
+ val spokenData = data
+    .flatMap(row => row.get("spoken_languages"))
+    .map(Json.parse)
+    .flatMap(x => x.as[List[JsValue]])
+    .map(x => (x("iso_639_1").as[String], x("name").as[String]))
+    .toSet
+```
