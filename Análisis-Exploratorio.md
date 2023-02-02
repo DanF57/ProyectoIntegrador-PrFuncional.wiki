@@ -1,0 +1,60 @@
+## Columnas Tipo Texto
+```scala
+  val genres = data.flatMap(elem => elem.get("genres"))
+  val original_language = data.flatMap(elem => elem.get("original_language"))
+  val status = data.flatMap(elem => elem.get("status"))
+  val title = data.flatMap(elem => elem.get("title"))
+  val director = data.flatMap(elem => elem.get("director"))
+```
+- Función para Obtener Frecuencias
+```scala
+  def frecuencia(columna: List[String]) : List[(String, Int)] = {
+    columna
+      .groupBy(x => x)
+      .map(t => (t._1, t._2.length))
+      .toList
+      .filter(_._1.nonEmpty)
+      .sortBy(_._2)
+      .reverse
+      .take(5) //Hacer Consulta más Corta (Top 5)
+  }
+```
+- Obtención de Gráficas
+```scala
+   BarChart
+      .custom(barDirec.map(Bar.apply),
+        spacing = Some(50),
+        barRenderer = Some(labeledByColor))
+      .title("Top 5 Directores de Películas")
+      .standard(xLabels = direcFrec.map(_._1))
+      .render()
+      .write(
+        new File("C:\\Users\\Daniel\\Utpl\\3ER CICLO\\Practicum\\Gráficas\\Datos Tipo Texto/Top5Directores.png"))
+```
+![](https://github.com/DanF57/ProyectoIntegrador-PrFuncional/blob/main/main/Gr%C3%A1ficas/Popularity.png)
+## Columnas Numéricas
+```scala
+  val presupuestos = numericColumn("budget")
+  val popularity = numericColumn("popularity")
+  val revenue = numericColumn("revenue")
+  val runtime = numericColumn("runtime")
+  val vote_average = numericColumn("vote_average")
+  val vote_count = numericColumn("vote_count")
+```
+- Función para Obtener Estadísticas Básicas
+```scala
+  def estadisticasBasicas(columna: List[Double]) : Seq[Double] ={
+    def average(valores: List[Double]): Double = {
+      val t = valores.foldLeft((0.0, 0))((acc, currVal) => (acc._1 + currVal, acc._2 + 1))
+      t._1 / t._2
+    }
+    //Max
+    val maximo = columna.max
+    //Min sin 0s
+    val minimo = columna.filter(_ > 0).filter(_ > 1).min
+    //Promedio sin 0s
+    val promedio = average(columna.filter(_ > 0))
+
+    Seq[Double](minimo, maximo, promedio)
+  }
+```
