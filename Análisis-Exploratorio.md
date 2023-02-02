@@ -31,7 +31,7 @@
       .standard(xLabels = direcFrec.map(_._1))
       .render()
       .write(
-        new File("C:\\Users\\Daniel\\Utpl\\3ER CICLO\\Practicum\\Gráficas\\Datos Tipo Texto/Top5Directores.png"))
+        new File("PATH/Top5Directores.png"))
 ```
 ![](https://github.com/DanF57/ProyectoIntegrador-PrFuncional/blob/main/main/Gr%C3%A1ficas/Top5Directores.png)
 ## Columnas Numéricas
@@ -59,4 +59,17 @@
 
     Seq[Double](minimo, maximo, promedio)
   }
+```
+- Obtención de Gráficas
+```scala
+val presupuestoMmP = estadisticasBasicas(presupuestos)
+val labelsvA = Seq("Minimo", "Maximo", "Promedio")
+
+  BarChart
+    .custom(presupuestoMmP.map(Bar.apply), spacing = Some(20), barRenderer = Some(labeledByColor))
+    .title("Presupuestos MmP")
+    .standard(xLabels = labelsvA)
+    .render()
+    .write(new File
+    ("PATH/Presupuestos.png"))
 ```
