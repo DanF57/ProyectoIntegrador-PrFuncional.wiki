@@ -21,7 +21,7 @@ title		 → 	1:N<br>
 vote_avarage	 → 	1:N<br> 
 vote_count	 → 	1:N<br> 
 director	 → 	1:N<br>
-<br> 
+ 
 Tomando en cuenta que todas estas comparten la relación uno a muchos, van a tener una relación directa con la tabla principal y al no ser atributos compuestos ni multivaluados solo van a relacionarse como un atributo simple.
 <br> Por otro lado, tenemos:<br> <br>
 genres				 → 	N:M<br> 
