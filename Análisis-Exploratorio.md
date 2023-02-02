@@ -33,6 +33,7 @@
       .write(
         new File("PATH/Top5Directores.png"))
 ```
+![](https://github.com/DanF57/ProyectoIntegrador-PrFuncional/blob/main/Gr%C3%A1ficas/Top5Directores.jpg)
 ## Columnas Numéricas
 ```scala
   val presupuestos = numericColumn("budget")
@@ -72,3 +73,4 @@ val labelsvA = Seq("Minimo", "Maximo", "Promedio")
     .write(new File
     ("PATH/Presupuestos.png"))
 ```
+![](https://github.com/DanF57/ProyectoIntegrador-PrFuncional/blob/main/Gr%C3%A1ficas/Presupuestos.jpg)
