@@ -1,7 +1,9 @@
+## Columnas Tipo Texto
 ```scala
 def escapeMysql2(text: String): String = text
     .replaceAll("\"", "")
 ```
+## Columnas Tipo Texto
 ```scala
   def escapeMysql(text: String): String = text
     .replaceAll("\\\\", "\\\\\\\\")
@@ -14,6 +16,7 @@ def escapeMysql2(text: String): String = text
     .replaceAll("'", "\\\\'")
     .replaceAll("\"", "\\\\\"")
 ```
+## Columnas Tipo Texto
 ```scala
   def replacePattern(original: String): String = {
     var txtOr = original
@@ -27,6 +30,7 @@ def escapeMysql2(text: String): String = text
     txtOr
   }
 ```
+## Columnas Tipo Texto
 ```scala
   def names(dataRaw: String): Option[String] = {
     val response: Response = requests
