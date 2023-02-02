@@ -1,11 +1,13 @@
 ## Conexión a la Base de Datos
 ```scala
+import scalikejdbc._
   Class.forName("com.mysql.cj.jdbc.Driver")
   ConnectionPool.singleton("jdbc:mysql://localhost:3306/nombre_de_schema", "user", "password")
   implicit val session: DBSession = AutoSession
 ```
-## Creación de Sentencias INSERT INTO a través de la librería ScalikeJDBC. 
-Ejemplo con la columna tipo Json "production_companies"
+## Creación de Sentencias INSERT INTO 
+Las sentencias se crearán a través de la librería ScalikeJDBC. 
+<br>Ejemplo con la columna tipo Json "production_companies"
 ```scala
   val companiesData = data
     .flatMap(row => row.get("production_companies"))   //Obtención de columna "production_companies" directamente del csv
