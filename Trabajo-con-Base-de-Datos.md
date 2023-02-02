@@ -20,9 +20,10 @@ tagline		 → 	1:N<br>
 title		 → 	1:N<br> 
 vote_avarage	 → 	1:N<br> 
 vote_count	 → 	1:N<br> 
-director	 → 	1:N<br> 
+director	 → 	1:N<br>
+<br> 
 Tomando en cuenta que todas estas comparten la relación uno a muchos, van a tener una relación directa con la tabla principal y al no ser atributos compuestos ni multivaluados solo van a relacionarse como un atributo simple.
-<br> Por otro lado, tenemos:<br> 
+<br> Por otro lado, tenemos:<br> <br>
 genres				 → 	N:M<br> 
 production_companies		 → 	N:M<br> 
 production countries		 → 	N:M<br> 
@@ -35,7 +36,7 @@ crew				 → 	N:M <br>
 <br> Ya indicadas las dependencias de cada columna podemos pasar al siguiente paso donde vemos el modelado lógico, identificando ahí las entidades y las llaves primarias y foráneas en caso de tenerlas, asi mismo, en los casos de las relaciones N:M indicamos la nueva entidad que nace al unir las llaves primarias de ambas entidades.
 <br> ![](https://github.com/cdrodriguez7/ProyectoPics/blob/main/modelo%20logico%20(2).png) 
 <br> Como ya mencionamos los procesos de limpieza y migración de los datos, solo nos falta explicar el proceso de inserción de estos datos en la base de datos pero podemos adelantarnos a como quedaría nuestro modelo físico una vez obtenido la base de datos materializada.
-<br>![](https://github.com/cdrodriguez7/ProyectoPics/blob/main/WhatsApp%20Image%202023-02-02%20at%2001.21.17.jpeg)
+<br> ![](https://github.com/cdrodriguez7/ProyectoPics/blob/main/WhatsApp%20Image%202023-02-02%20at%2001.21.17.jpeg)
 
 ## Conexión a la Base de Datos
 ```scala
