@@ -64,4 +64,18 @@ Las sentencias se crearán a través de la librería ScalikeJDBC.
     """.stripMargin  //Para eliminar caractéres que produce el IDE IntelliJ 
       .update
       .apply())
+
+```
+## Explotación de Datos
+```scala
+Val crewsG0: List[Map[String, Any]] =
+    sql"""
+      SELECT m.id, m.ori_title, c.crew_name, c.job
+      FROM movies m
+            JOIN movies_crew mc ON m.id = mc.id
+            JOIN crew c ON c.credit_id = mc.credit_id
+      WHERE c.department = 'Art' and c.gender = 0;
+      """
+      .map(_.toMap)
+      .list.apply()
 ```
