@@ -21,6 +21,8 @@
 ```
 - Obtención de Gráficas
 ```scala
+   val direcFrec = frecuencia(director)
+   val barDirec = barValues(direcFrec)
    BarChart
       .custom(barDirec.map(Bar.apply),
         spacing = Some(50),
@@ -31,7 +33,7 @@
       .write(
         new File("C:\\Users\\Daniel\\Utpl\\3ER CICLO\\Practicum\\Gráficas\\Datos Tipo Texto/Top5Directores.png"))
 ```
-![](https://github.com/DanF57/ProyectoIntegrador-PrFuncional/blob/main/main/Gr%C3%A1ficas/Popularity.png)
+![](https://github.com/DanF57/ProyectoIntegrador-PrFuncional/blob/main/main/Gr%C3%A1ficas/Top5Directores.png)
 ## Columnas Numéricas
 ```scala
   val presupuestos = numericColumn("budget")
