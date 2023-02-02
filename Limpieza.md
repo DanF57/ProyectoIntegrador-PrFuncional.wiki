@@ -60,3 +60,53 @@ Además, antes de realizar la petición, la función espera 500 milisegundos uti
       Option.empty
   }
 ```
+## Limpieza tabla movie
+La función realiza un procesamiento previo de los valores de la fila de datos antes de asignarlos a los campos de la clase Movies. Por ejemplo, se utiliza la función escapeMysql para limpiar el campo original_title, y se utiliza StringContext.processEscapes para procesar escapes en el campo director.
+
+Además, se realiza una conversión de tipo para cada campo. Por ejemplo, se convierte el campo id a Int, el campo index a Int, el campo budget a Long, etc. Si el valor está en blanco o vacío, se asigna un valor predeterminado en su lugar (por ejemplo, 0 para números, null para fechas).
+```scala
+val movieData = data
+    .map(row => Movies(
+      row("id").toInt,
+      row("index") match {
+        case valueOfRT if valueOfRT.trim.isEmpty => 0
+        case valueOfRT => valueOfRT.toInt
+      },
+      row("budget") match {
+        case valueOfRT if valueOfRT.trim.isEmpty => 0
+        case valueOfRT => valueOfRT.toLong
+      },
+      StringContext.processEscapes(row("director")),
+      escapeMysql(row("original_title")),
+      row("title"),
+      row("original_language"),
+      row("keywords"),
+      row("homepage"),
+      row("overview"),
+      row("popularity") match {
+        case valueOfRT if valueOfRT.trim.isEmpty => 0.0
+        case valueOfRT => valueOfRT.toDouble
+      },
+      row("status"),
+      row("release_date") match {
+        case valueOfRT if valueOfRT.trim.isEmpty => null
+        case valueOfRT => valueOfRT
+      },
+      row("revenue") match {
+        case valueOfRT if valueOfRT.trim.isEmpty => 0
+        case valueOfRT => valueOfRT.toLong
+      },
+      row("runtime") match {
+        case valueOfRT if valueOfRT.trim.isEmpty => 0.0
+        case valueOfRT => valueOfRT.toDouble
+      },
+      row("tagline"),
+      row("vote_average") match {
+        case valueOfRT if valueOfRT.trim.isEmpty => 0.0
+        case valueOfRT => valueOfRT.toDouble
+      },
+      row("vote_count") match {
+        case valueOfRT if valueOfRT.trim.isEmpty => 0
+        case valueOfRT => valueOfRT.toInt
+      }))
+```
