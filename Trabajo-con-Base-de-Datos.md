@@ -1,3 +1,8 @@
+## Modelado de la Base de Datos
+- Modelo Conceptual
+Dentro de este modelo vamos a definir todos los atributos que va a tener nuestra tabla general "movies", aqui aun no vamos a definir ningun tipo de llave, va a ser como una referencia que todo lo que tiene nuestro archivo de datos.
+
+
 ## Conexión a la Base de Datos
 ```scala
 import scalikejdbc._
