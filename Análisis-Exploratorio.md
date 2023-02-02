@@ -12,6 +12,7 @@
   val director = data.flatMap(elem => elem.get("director"))
 ```
 - Función para Obtener Frecuencias
+<br> Como el nombre mismo lo dice, vamos a sacar la cantidad de veces que se repiten los valores de cada columna para que a la final, al ordenarlos de mayor a menor, tomemos los 5 valores mas altos 
 ```scala
   def frecuencia(columna: List[String]) : List[(String, Int)] = {
     columna
@@ -25,7 +26,8 @@
   }
 ```
 - Obtención de Gráficas
-<br> Las columnas homepage , overview, tagline y keywords no fueron tomadas en cuenta para obtención de frecuencia ni obtención de gráficas, esto debido a que cada película tiene un valor único para estos.
+<br> Cabe recalcar que las columnas homepage , overview, tagline y keywords no fueron tomadas en cuenta para obtención de frecuencia ni obtención de gráficas, esto debido a que cada película tiene un valor único para estos. 
+<br> Para proceder con la graficación de las tablas aplicamos las funciones de la libreria "evilplot" en donde nos va a permitir en este caso hacemos presente nuestro "Top 5 Directores" que al trabajar con el valor obtenido dentro de la frecuencia nos ilustra a los directores que han participado en mas películas 
 ```scala
    val direcFrec = frecuencia(director)
    val barDirec = barValues(direcFrec)
@@ -50,6 +52,7 @@
   val vote_count = numericColumn("vote_count")
 ```
 - Función para Obtener Estadísticas Básicas
+<br> En el caso de valores numéricos vamos a ir obteniendo tanto el valor máximo, valor mínimo y promedio (estos dos últimos sin tomar en cuenta los ceros encontrados con el fin de obtener un resultado significativo. Tanto el valor máximo como mínimo se pueden encontrar aplicando las funciones .max y .min respectivamente a excepción del promedio ya que aquí definimos una función como se muestra en el siguiente grafico.
 ```scala
   def estadisticasBasicas(columna: List[Double]) : Seq[Double] ={
     def average(valores: List[Double]): Double = {
@@ -67,6 +70,7 @@
   }
 ```
 - Obtención de Gráficas
+<br> Asi como para las graficas de los valores de tipo texto vamos a aplicar la misma librería del "evilplot" y vamos a ir obteniendo los tres parámetros mencionados de cada columna como en este caso presentamos la grafica de presupuestos.
 ```scala
 val presupuestoMmP = estadisticasBasicas(presupuestos)
 val labelsvA = Seq("Minimo", "Maximo", "Promedio")
