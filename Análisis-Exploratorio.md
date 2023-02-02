@@ -1,5 +1,10 @@
 ## Columnas Tipo Texto
 ```scala
+  val homepage = data.flatMap(elem => elem.get("homepage"))
+  val keywords = data.flatMap(elem => elem.get("keywords"))
+  val overview = data.flatMap(elem => elem.get("overview"))
+  val tagline = data.flatMap(elem => elem.get("tagline"))
+
   val genres = data.flatMap(elem => elem.get("genres"))
   val original_language = data.flatMap(elem => elem.get("original_language"))
   val status = data.flatMap(elem => elem.get("status"))
@@ -20,6 +25,7 @@
   }
 ```
 - Obtención de Gráficas
+<br> Las columnas homepage , overview, tagline y keywords no fueron tomadas en cuenta para obtención de frecuencia ni obtención de gráficas, esto debido a que cada película tiene un valor único para estos.
 ```scala
    val direcFrec = frecuencia(director)
    val barDirec = barValues(direcFrec)
