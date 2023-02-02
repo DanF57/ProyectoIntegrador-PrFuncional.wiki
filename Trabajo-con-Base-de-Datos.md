@@ -2,7 +2,7 @@
 - Modelo Conceptual
 Dentro de este modelo vamos a definir todos los atributos que va a tener nuestra tabla general "movies", aquí aun no vamos a definir ningún tipo de llave, va a ser como una referencia que todo lo que tiene nuestro archivo de datos.
 ![](https://github.com/cdrodriguez7/ProyectoPics/blob/main/modelo%20conceptual%20(1).png)
-<br> Para el siguiente paso identificamos la cardinalidad de cada atributo con nuestra tabla principal que va a ser “movies” y nos encontramos con los siguientes resultados:
+<br> Para el siguiente paso identificamos la cardinalidad de cada atributo con nuestra tabla principal que va a ser “movies” y nos encontramos con los siguientes resultados: <br>
 index		 → 	1:N<br> 
 budget		 → 	1:N<br> 
 homepage	 → 	1:N<br> 
