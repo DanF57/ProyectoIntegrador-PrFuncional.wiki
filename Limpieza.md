@@ -1,9 +1,11 @@
 ## Limpieza de tabla cast
+La función "escapeMysql2" recibe una cadena de texto y reemplaza todas las comillas dobles con una cadena vacía. Esto se hace para limpiezar los datos y evitar posibles problemas al insertar la información en la base de datos MySQL. Esta función no hace ninguna otra transformación adicional en la cadena de texto y solo se concentra en el reemplazo de un carácter específico.
 ```scala
 def escapeMysql2(text: String): String = text
     .replaceAll("\"", "")
 ```
 ## Limpieza de tabla cast
+La función "escapeMysql" es una función de limpieza de texto para ser utilizada en una base de datos MySQL. La función tiene como objetivo escapar caracteres especiales en el texto para evitar problemas de seguridad o errores al guardar el texto en la base de datos. Los caracteres especiales incluyen: \b, \n, \r, \t, \x1A, \x00, ' y ". La función reemplaza estos caracteres con su versión anterior, que comienza con "\".
 ```scala
   def escapeMysql(text: String): String = text
     .replaceAll("\\\\", "\\\\\\\\")
@@ -37,7 +39,11 @@ Esta función replacePattern tiene como objetivo reemplazar valores de una caden
     txtOr
   }
 ```
-## Columnas Tipo Texto
+## Limpieza de ID cast 
+Esta función hace una petición HTTP POST a la API de Meaningcloud para analizar un texto dado (dataRaw) y devolver información relevante sobre el mismo. El texto se envía en el cuerpo de la petición junto con algunos parámetros adicionales, como la clave de la API y el idioma en el que se encuentra el texto. La respuesta de la API se recibe en formato JSON y se devuelve como una "Option[String]" que puede ser "Some(texto)" si la respuesta es exitosa o "None" si la respuesta es errónea.
+
+Además, antes de realizar la petición, la función espera 500 milisegundos utilizando el método "Thread.sleep(500)" para evitar posibles problemas de limitación de velocidad de la API.
+
 ```scala
   def names(dataRaw: String): Option[String] = {
     val response: Response = requests
